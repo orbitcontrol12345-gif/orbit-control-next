@@ -22,6 +22,43 @@ function escapeXml(value: string): string {
     .replaceAll("'", '&apos;');
 }
 
+// Reuse the public large gallery rendition already served by Next Image.
+// This keeps image URLs on the canonical domain and adds no optimizer variants.
+function getSitemapImageUrl(value: unknown): string | null {
+  if (typeof value !== 'string' || !value.trim()) return null;
+
+  try {
+    const src = new URL(value.trim(), SITE_URL);
+    if (src.protocol !== 'https:' || src.username || src.password ||
+        src.hash || src.port) return null;
+
+    if (src.origin === SITE_URL) {
+      // Real local photos are eligible; generic placeholders and routes are not.
+      return /[.](?:avif|gif|jpe?g|png|webp)$/i.test(src.pathname) &&
+        !/^\/(?:api|admin|_next)\//i.test(src.pathname) &&
+        !/(?:^|\/)(?:placeholder[^/]*|og-image[.][^/]+)$/i.test(src.pathname)
+        ? src.href : null;
+    }
+
+    const allowed =
+      (src.hostname === 'pub-e11286a0a91241bfbfe0d74a29552eed.r2.dev' &&
+        src.pathname.startsWith('/orbit-control/products/') &&
+        [...src.searchParams.keys()].every((key) => key === 'v')) ||
+      (src.hostname === 'i.ebayimg.com' && !src.search) ||
+      (src.hostname === 'xofucnqpqmxztazhtqix.supabase.co' &&
+        src.pathname.startsWith('/storage/v1/object/public/') && !src.search);
+    if (!allowed) return null;
+
+    return `${SITE_URL}/_next/image?${new URLSearchParams({
+      url: src.href,
+      w: '1600',
+      q: '75',
+    })}`;
+  } catch {
+    return null;
+  }
+}
+
 function formatLastModified(
   value?: string,
 ): string | null {
@@ -160,15 +197,17 @@ export async function GET(
         product.updatedAt || product.createdAt,
       );
 
+      const imageUrl = getSitemapImageUrl(product.imageUrl);
+
       return `  <url>
     <loc>${escapeXml(productUrl)}</loc>
 ${lastModified ? `    <lastmod>${lastModified}</lastmod>\n` : ''}    <priority>0.8</priority>
-  </url>`;
+${imageUrl ? `    <image:image><image:loc>${escapeXml(imageUrl)}</image:loc></image:image>\n` : ''}  </url>`;
     })
     .join('\n');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls}
 </urlset>`;
 
