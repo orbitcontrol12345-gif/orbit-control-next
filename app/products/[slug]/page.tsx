@@ -503,7 +503,10 @@ export default async function ProductDetailPage({ params }: Props) {
               </Link>
 
               <Link
-                href="/contact"
+                href={`/contact?part=${encodeURIComponent(
+                  validPartNumber || productReference || product.name,
+                )}`}
+                rel="nofollow"
                 className="btn-outline-slate flex-1 justify-center py-3 text-base"
               >
                 <MessageSquare size={17} />

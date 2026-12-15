@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { getRfqAttachmentWarning } from '@/lib/rfq-upload';
 import { useSearchParams } from 'next/navigation';
 import { Upload, Send, CheckCircle, AlertCircle, Loader2, Phone, Mail, Globe, Package } from 'lucide-react';
 
@@ -33,7 +34,8 @@ export default function RFQForm() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
-const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
+  const [attachmentWarning, setAttachmentWarning] = useState('');
   useEffect(() => {
     const part = searchParams.get('part');
     if (part) setForm((f) => ({ ...f, part_number: part }));
@@ -46,6 +48,11 @@ const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
 
   const handleSubmit = async (e: React.FormEvent) => {
   e.preventDefault();
+  const fileWarning = getRfqAttachmentWarning(selectedFiles);
+  if (fileWarning) {
+    setAttachmentWarning(fileWarning);
+    return;
+  }
   setLoading(true);
   setError('');
 
@@ -72,6 +79,10 @@ const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
     });
 
     const result = await response.json().catch(() => null);
+
+    if (response.status === 413) {
+      throw new Error('This upload is too large. Remove the attachments and retry, or email them to rfq@orbit-surplus.com.');
+    }
 
     if (!response.ok || !result?.success) {
       throw new Error(result?.error || 'Failed to send RFQ');
@@ -215,42 +226,51 @@ const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
           className="input-field resize-none" />
       </div>
 
-      {/* Attachment mockup */}
-      <label className="block border-2 border-dashed border-navy-600 hover:border-gold-500/40 rounded-lg p-6 text-center cursor-pointer transition-colors group">
-  <Upload size={22} className="text-slate-500 group-hover:text-gold-500 mx-auto mb-2 transition-colors" />
-
-  <p className="text-sm text-slate-400">
-    Attach inventory list or datasheet (optional)
-  </p>
-
-  <p className="text-xs text-slate-500 mt-1">
-    PDF, Excel, or image — max 10MB
-  </p>
-
-  <input
-  type="file"
-  multiple
-  className="hidden"
-  accept=".pdf,.xls,.xlsx,.csv,.jpg,.jpeg,.png"
-  onChange={(e) => {
-    setSelectedFiles(Array.from(e.target.files || []));
-  }}
-/>
-
-{selectedFiles.length > 0 && (
-  <div className="mt-3 space-y-1">
-    {selectedFiles.map((file, index) => (
-      <p key={index} className="text-xs text-gold-400">
-        ✓ {file.name}
-      </p>
-    ))}
-  </div>
-)}
-</label>
+      <div className="space-y-2">
+        <label htmlFor="rfq-files" className="block rounded-lg border-2 border-dashed border-navy-600 p-4">
+          <span className="flex items-center gap-2 text-sm text-slate-300">
+            <Upload size={18} aria-hidden="true" />
+            Attach an inventory list or datasheet (optional)
+          </span>
+          <span id="rfq-file-help" className="mt-1 block text-xs text-slate-400">
+            PDF, Excel or images. Up to 8 files and 4 MB total.
+          </span>
+          <input
+            id="rfq-files"
+            type="file"
+            multiple
+            className="mt-3 block w-full min-w-0 text-sm text-slate-300"
+            aria-describedby={attachmentWarning ? 'rfq-file-help rfq-file-warning' : 'rfq-file-help'}
+            accept=".pdf,.xls,.xlsx,.csv,.jpg,.jpeg,.png"
+            onChange={(e) => {
+              const files = Array.from(e.currentTarget.files || []);
+              const warning = getRfqAttachmentWarning(files);
+              setSelectedFiles(files);
+              setAttachmentWarning(warning || '');
+            }}
+          />
+        </label>
+        {attachmentWarning && <p id="rfq-file-warning" role="alert" className="text-xs text-red-300">{attachmentWarning}</p>}
+        {selectedFiles.length > 0 && (
+          <button
+            type="button"
+            className="btn-outline-slate px-3 py-2 text-sm"
+            onClick={() => {
+              const input = document.getElementById('rfq-files');
+              if (input instanceof HTMLInputElement) input.value = '';
+              setSelectedFiles([]);
+              setAttachmentWarning('');
+              input?.focus();
+            }}
+          >
+            Remove attachments
+          </button>
+        )}
+      </div>
 
       <button
         type="submit"
-        disabled={loading}
+        disabled={loading || Boolean(attachmentWarning)}
         className="btn-gold w-full justify-center text-base py-3"
       >
         {loading ? (
