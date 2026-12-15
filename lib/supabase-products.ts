@@ -5,6 +5,7 @@ import {
   getProductDataOverride,
 } from '@/lib/product-data-overrides';
 import { unstable_cache } from 'next/cache';
+import { exactPartSearchFilters } from '@/lib/catalog-search';
 const PRODUCTS_TABLE = 'products';
 const MIGRATION_REDIRECTS_TABLE = 'migration_redirects';
 const SITE_URL = 'https://www.orbit-surplus.com';
@@ -320,6 +321,7 @@ async function loadSupabaseProductsPage({
       [
         `name.ilike.%${cleanSearch}%`,
         `sku.ilike.%${cleanSearch}%`,
+        ...exactPartSearchFilters(cleanSearch),
         `part_number.ilike.%${cleanSearch}%`,
         `brand.ilike.%${cleanSearch}%`,
         `category.ilike.%${cleanSearch}%`,
@@ -617,6 +619,7 @@ export async function searchSupabaseProducts(
       [
         `name.ilike.%${search}%`,
         `sku.ilike.%${search}%`,
+        ...exactPartSearchFilters(search),
         `part_number.ilike.%${search}%`,
         `brand.ilike.%${search}%`,
         `category.ilike.%${search}%`,
