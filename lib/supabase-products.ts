@@ -564,7 +564,7 @@ const getCachedSupabaseProductsPage = unstable_cache(
       page,
       perPage,
     }),
-  ['visible-products-page-v4'],
+  ['visible-products-page-v5'],
   {
     revalidate: 300,
     tags: ['products'],
@@ -737,7 +737,7 @@ const getCachedSupabaseProductsByCategoryTerms = unstable_cache(
       page,
       perPage,
     }),
-  ['visible-category-products-v4'],
+  ['visible-category-products-v5'],
   {
     revalidate: 300,
     tags: ['products'],
@@ -850,7 +850,7 @@ async function loadSupabaseProductBySlug(
 
 const getCachedSupabaseProductBySlug = unstable_cache(
   loadSupabaseProductBySlug,
-  ['visible-product-by-slug-v4'],
+  ['visible-product-by-slug-v5'],
   {
     revalidate: 300,
     tags: ['products'],
@@ -1013,7 +1013,7 @@ const getCachedSupabaseRelatedProducts = unstable_cache(
       brand,
       category,
     }),
-  ['visible-related-products-v4'],
+  ['visible-related-products-v5'],
   {
     revalidate: 300,
     tags: ['products'],
