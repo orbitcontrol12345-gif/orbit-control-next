@@ -412,7 +412,7 @@ export default async function ProductDetailPage({ params }: Props) {
                   <div className="flex items-center gap-1.5">
                     <XCircle size={14} className="text-slate-500" />
 
-                    <span className="text-sm text-slate-400">{siteStockLabel(product.siteStockStatus) ?? "RFQ"}</span>
+                    <span className={`text-sm ${product.siteStockStatus === "out_of_stock" ? "font-semibold text-red-300" : "text-slate-400"}`}>{siteStockLabel(product.siteStockStatus) ?? "RFQ"}</span>
                   </div>
                 )}
               </div>
@@ -450,7 +450,7 @@ export default async function ProductDetailPage({ params }: Props) {
 
                 <div className="flex justify-between border-b border-navy-700 px-5 py-3">
                   <span className="text-slate-400">Availability</span>
-                  <span className="text-white">
+                  <span className={product.siteStockStatus === "out_of_stock" ? "font-semibold text-red-300" : "text-white"}>
                     {siteStockLabel(product.siteStockStatus) ?? (product.inStock ? "In Stock" : "Request For Quote")}
                   </span>
                 </div>
