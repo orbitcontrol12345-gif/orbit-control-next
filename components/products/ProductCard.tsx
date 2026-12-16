@@ -175,7 +175,7 @@ export default function ProductCard({
                 size={13}
                 className="text-slate-500"
               />
-              <span className="text-xs text-slate-500">
+              <span className={`text-xs ${product.siteStockStatus === "out_of_stock" ? "font-semibold text-red-300" : "text-slate-500"}`}>
                 {siteStockLabel(product.siteStockStatus) ?? "Check Availability"}
               </span>
             </>

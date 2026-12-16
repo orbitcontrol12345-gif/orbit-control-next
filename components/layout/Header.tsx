@@ -410,7 +410,9 @@ export default function Header() {
                                 className={`text-xs ${
                                   product.inStock
                                     ? 'text-emerald-400'
-                                    : 'text-slate-500'
+                                    : product.siteStockStatus === 'out_of_stock'
+                                      ? 'font-semibold text-red-300'
+                                      : 'text-slate-500'
                                 }`}
                               >
                                 {product.inStock
