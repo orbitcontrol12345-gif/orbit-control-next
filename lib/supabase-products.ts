@@ -1,4 +1,4 @@
-import { getSiteStockStatus, SITE_STOCK_PILOT } from '@/lib/site-stock-pilot';
+import { getSiteStockStatus, SITE_STOCK_PILOTS } from '@/lib/site-stock-pilot';
 import type { Product } from '@/lib/types';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import {
@@ -499,9 +499,10 @@ async function loadSupabaseProductsPage({
   }
 
   if (inStockOnly) {
-    const { sku, slug } = SITE_STOCK_PILOT;
-    query = query.eq('is_active', true)
-      .or(`sku.is.null,sku.neq.${sku},slug.is.null,slug.neq.${slug}`);
+    query = query.eq('is_active', true);
+    for (const { sku, slug } of SITE_STOCK_PILOTS) {
+      query = query.or(`sku.is.null,sku.neq.${sku},slug.is.null,slug.neq.${slug}`);
+    }
   }
 
   switch (sort) {
@@ -566,7 +567,7 @@ const getCachedSupabaseProductsPage = unstable_cache(
       page,
       perPage,
     }),
-  ['visible-products-page-v2'],
+  ['visible-products-page-v3'],
   {
     revalidate: 300,
     tags: ['products'],
@@ -739,7 +740,7 @@ const getCachedSupabaseProductsByCategoryTerms = unstable_cache(
       page,
       perPage,
     }),
-  ['visible-category-products-v2'],
+  ['visible-category-products-v3'],
   {
     revalidate: 300,
     tags: ['products'],
@@ -852,7 +853,7 @@ async function loadSupabaseProductBySlug(
 
 const getCachedSupabaseProductBySlug = unstable_cache(
   loadSupabaseProductBySlug,
-  ['visible-product-by-slug-v2'],
+  ['visible-product-by-slug-v3'],
   {
     revalidate: 300,
     tags: ['products'],
@@ -1015,7 +1016,7 @@ const getCachedSupabaseRelatedProducts = unstable_cache(
       brand,
       category,
     }),
-  ['visible-related-products-v2'],
+  ['visible-related-products-v3'],
   {
     revalidate: 300,
     tags: ['products'],
