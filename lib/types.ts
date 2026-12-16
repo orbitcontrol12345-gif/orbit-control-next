@@ -1,3 +1,5 @@
+import type { SiteStockStatus } from './site-stock-pilot';
+
 export type ProductCondition = 'New' | 'Used' | 'Refurbished' | 'Not Working';
 
 export type ProductCategory =
@@ -22,6 +24,7 @@ export interface Product {
   category: string;
   condition: string;
   inStock: boolean;
+  siteStockStatus?: SiteStockStatus;
   description: string;
   technicalSpecs: Record<string, string>;
   imageUrl: string;

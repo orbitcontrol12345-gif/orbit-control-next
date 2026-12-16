@@ -1,3 +1,4 @@
+import { siteStockLabel } from '@/lib/site-stock-pilot';
 import ProductGallery from "@/components/product/ProductGallery";
 import CopyableProductTitle from "@/components/product/CopyableProductTitle";
 
@@ -157,9 +158,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           }
         : {}),
       "product:condition": product.condition || "Used",
-      "product:availability": product.inStock
-        ? "in stock"
-        : "available for order",
+      ...(product.siteStockStatus === 'check_availability' ? {} : {
+        "product:availability": product.siteStockStatus === 'out_of_stock'
+          ? 'out of stock' : product.inStock ? 'in stock' : 'available for order',
+      }),
     },
   };
 }
@@ -410,7 +412,7 @@ export default async function ProductDetailPage({ params }: Props) {
                   <div className="flex items-center gap-1.5">
                     <XCircle size={14} className="text-slate-500" />
 
-                    <span className="text-sm text-slate-400">RFQ</span>
+                    <span className="text-sm text-slate-400">{siteStockLabel(product.siteStockStatus) ?? "RFQ"}</span>
                   </div>
                 )}
               </div>
@@ -449,7 +451,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 <div className="flex justify-between border-b border-navy-700 px-5 py-3">
                   <span className="text-slate-400">Availability</span>
                   <span className="text-white">
-                    {product.inStock ? "In Stock" : "Request For Quote"}
+                    {siteStockLabel(product.siteStockStatus) ?? (product.inStock ? "In Stock" : "Request For Quote")}
                   </span>
                 </div>
 

@@ -1,5 +1,6 @@
 'use client';
 
+import { siteStockLabel } from '@/lib/site-stock-pilot';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -414,7 +415,7 @@ export default function Header() {
                               >
                                 {product.inStock
                                   ? '● In Stock'
-                                  : '○ Check availability'}
+                                  : ('○ ' + (siteStockLabel(product.siteStockStatus) ?? 'Check availability'))}
                               </span>
                             </div>
                           </div>
