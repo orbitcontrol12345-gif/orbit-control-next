@@ -1,5 +1,6 @@
 'use client';
 
+import { siteStockLabel } from '@/lib/site-stock-pilot';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -351,7 +352,7 @@ export default function HeroSearchBar({
                         />
                         {product.inStock
                           ? 'In Stock'
-                          : 'Check Availability'}
+                          : (siteStockLabel(product.siteStockStatus) ?? 'Check Availability')}
                       </span>
                     </div>
                   </div>

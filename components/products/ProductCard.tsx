@@ -1,5 +1,6 @@
 'use client';
 
+import { siteStockLabel } from '@/lib/site-stock-pilot';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect, useMemo, useState } from 'react';
@@ -175,7 +176,7 @@ export default function ProductCard({
                 className="text-slate-500"
               />
               <span className="text-xs text-slate-500">
-                Check Availability
+                {siteStockLabel(product.siteStockStatus) ?? "Check Availability"}
               </span>
             </>
           )}

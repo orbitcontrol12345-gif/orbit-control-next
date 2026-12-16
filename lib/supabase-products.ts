@@ -1,3 +1,4 @@
+import { getSiteStockStatus, SITE_STOCK_PILOT } from '@/lib/site-stock-pilot';
 import type { Product } from '@/lib/types';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import {
@@ -58,6 +59,7 @@ function cleanProductName(name: string): string {
 
 function mapSupabaseProduct(item: any): Product {
   const dataOverride = getProductDataOverride(item);
+  const siteStockStatus = getSiteStockStatus(item);
   const partNumber =
     dataOverride?.partNumber ||
     item.part_number ||
@@ -89,7 +91,8 @@ function mapSupabaseProduct(item: any): Product {
     name: cleanProductName(productName),
     category,
     condition: item.condition || 'Used',
-    inStock: item.is_active !== false,
+    inStock: !siteStockStatus && item.is_active !== false,
+    siteStockStatus,
     description:
       dataOverride?.name ||
       item.description ||
@@ -119,6 +122,7 @@ function mapSupabaseProduct(item: any): Product {
 
 function mapSupabaseProductListItem(item: any): Product {
   const dataOverride = getProductDataOverride(item);
+  const siteStockStatus = getSiteStockStatus(item);
   const bestImage =
     item.r2_image_url ||
     item.ebay_image_url ||
@@ -141,7 +145,8 @@ function mapSupabaseProductListItem(item: any): Product {
       item.category ||
       'Industrial Parts',
     condition: item.condition || 'Used',
-    inStock: item.is_active !== false,
+    inStock: !siteStockStatus && item.is_active !== false,
+    siteStockStatus,
     description: '',
     technicalSpecs: {},
     imageUrl: bestImage,
@@ -493,13 +498,10 @@ async function loadSupabaseProductsPage({
     query = query.ilike('condition', cleanCondition);
   }
 
-  /*
-   * The current Product mapping treats every active product as in stock.
-   * Keep this flag accepted for compatibility with the filters UI.
-   * When a real stock column is confirmed, apply it here.
-   */
   if (inStockOnly) {
-    query = query.eq('is_active', true);
+    const { sku, slug } = SITE_STOCK_PILOT;
+    query = query.eq('is_active', true)
+      .or(`sku.is.null,sku.neq.${sku},slug.is.null,slug.neq.${slug}`);
   }
 
   switch (sort) {

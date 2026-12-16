@@ -30,6 +30,7 @@ export async function GET(request: NextRequest) {
     partNumber: product.partNumber,
     imageUrl: product.imageUrl,
     inStock: product.inStock,
+    siteStockStatus: product.siteStockStatus,
   }));
 
   return NextResponse.json(results, {
