@@ -151,6 +151,23 @@ export const SITE_STOCK_PILOTS = [{
   {"sku": "276388513837", "slug": "276388513837-wiltron-98030013-d40049-4h-board", "partNumber": "D40049-4H", "brand": "WILTRON", "condition": "Used", "expiresAt": "2026-12-23T12:16:00Z"},
   {"sku": "275039762854", "slug": "275039762854-yokogawa-ps-502-02-module", "partNumber": "PS-502-02", "brand": "YOKOGAWA", "condition": "New – Open box", "expiresAt": "2026-12-23T12:16:00Z"},
   {"sku": "276650538193", "slug": "276650538193-yokogawa-flexa-ph-ex-module-k9702ea", "partNumber": "K9702EA", "brand": "YOKOGAWA", "condition": "Used", "expiresAt": "2026-12-23T12:16:00Z"},
+  {"sku":"940136770624","slug":"940136770624-fluke-376-fc-trms-clamp-meter","partNumber":"376 FC","brand":"FLUKE","condition":"Used","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"940024841176","slug":"940024841176-schneider-electric-mtn6725-0003-knx-dali-gateway-basic-reg-k-1-16-64","partNumber":"MTN6725-0003","brand":"SCHNEIDER ELECTRIC","condition":"New – Open box","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"940047925758","slug":"940047925758-soca-st-330-proximity-access-control-keypad","partNumber":"ST-330","brand":"SOCA","condition":"New – Open box","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"940153522941","slug":"940153522941-fluke-715-volt-ma-calibrator","partNumber":"FLUKE 715","brand":"FLUKE","condition":"Used","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"274305297966","slug":"274305297966-zumtobel-litecom-ccd-art-nr-28-000-258-28000258","partNumber":"28 000 258","brand":"ZUMTOBEL","condition":"Used","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"274729311809","slug":"274729311809-tes-1350a-sound-level-meter","partNumber":"TES 1350A","brand":"TES","condition":"Used","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"276554132439","slug":"276554132439-schneider-electric-modicon-premium-tsxrky4ex-4-slot-ext-rack","partNumber":"TSXRKY4EX","brand":"SCHNEIDER ELECTRIC","condition":"Used","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"277612178718","slug":"277612178718-schneider-electric-su-sec-1kpt-usb-prg-cyberstation-key-andover-continuum","partNumber":"SU SEC 1KPT","brand":"SCHNEIDER ELECTRIC","condition":"New – Open box","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"276968667492","slug":"276968667492-sel-schweitzer-engineering-laboratories-c292a-9-pin-male-connector-2-feet","partNumber":"C292A","brand":"SCHWEITZER ENGINEERING LABORATORIES","condition":"New – Open box","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"276556871774","slug":"276556871774-pepperl-fuchs-elcon-hid2025-1-ch-smart-analog-input-repeater-121426","partNumber":"HID2025","brand":"PEPPERL+FUCHS","condition":"New – Open box","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"276592870957","slug":"276592870957-pepperl-fuchs-slpcm8-2-l-31-safety-light-grid-p-n-417833","partNumber":"SLPCM8-2-L/31","brand":"PEPPERL+FUCHS","condition":"Used","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"277622120026","slug":"277622120026-libra-l20-sg-1-3-sw-version-299-control-unit","partNumber":"L20 SG 1.3","brand":"LIBRA","condition":"Used","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"276045192032","slug":"276045192032-kieback-peter-rcn420-b-room-controller","partNumber":"RCN420-B","brand":"KIEBACK & PETER","condition":"Used","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"276548808236","slug":"276548808236-ge-fanuc-ic694alg223-db-input-analog-current-16-channel-single-module","partNumber":"IC694ALG223-DB","brand":"GE FANUC","condition":"Used","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"274605566792","slug":"274605566792-grasslin-talis-pfmr-360-8-1-motion-detector","partNumber":"PFMR 360-8-1","brand":"GRASSLIN","condition":"New – Open box","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"274761300658","slug":"274761300658-endress-hauser-nivotester-ftc325-a2a31","partNumber":"FTC325-A2A31","brand":"ENDRESS+HAUSER","condition":"Used","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"277917777907","slug":"277917777907-enko-ebc-2420m-battery-charger-1x230v-ac-47-63hz","partNumber":"EBC 2420M","brand":"ENKO","condition":"Used","expiresAt":"2026-12-23T12:16:00Z"},
 ] as const;
 
 const PILOT_BY_SKU = new Map<string, (typeof SITE_STOCK_PILOTS)[number]>(
