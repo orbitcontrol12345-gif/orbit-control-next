@@ -168,6 +168,18 @@ export const SITE_STOCK_PILOTS = [{
   {"sku":"274605566792","slug":"274605566792-grasslin-talis-pfmr-360-8-1-motion-detector","partNumber":"PFMR 360-8-1","brand":"GRASSLIN","condition":"New – Open box","expiresAt":"2026-12-23T12:16:00Z"},
   {"sku":"274761300658","slug":"274761300658-endress-hauser-nivotester-ftc325-a2a31","partNumber":"FTC325-A2A31","brand":"ENDRESS+HAUSER","condition":"Used","expiresAt":"2026-12-23T12:16:00Z"},
   {"sku":"277917777907","slug":"277917777907-enko-ebc-2420m-battery-charger-1x230v-ac-47-63hz","partNumber":"EBC 2420M","brand":"ENKO","condition":"Used","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"277291437765","slug":"277291437765-soshin-nf3050a-kg2-emi-filter-nf3050a-kg2","partNumber":"NF3050A-KG2","brand":"SOSHIN","condition":"Used","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"274961514151","slug":"274961514151-siemens-6es5525-3ua21-6es5525-3ua21-communication-processor","partNumber":"6ES5525-3UA21","brand":"SIEMENS","condition":"New – Open box","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"276650707220","slug":"276650707220-leviton-osc20-maw-osc20-maw-multitech-ceiling-mount-sensor-360-degree-2000-sq-ft-white","partNumber":"OSC20-MAW","brand":"LEVITON","condition":"New – Open box","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"277406879523","slug":"277406879523-magic-mpi-822h-power-technology-mpi-822h-power-supply","partNumber":"MPI-822H","brand":"MAGIC POWER TECHNOLOGY","condition":"Used","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"277743833527","slug":"277743833527-mimilec-mimilec-fcs-d2-fcs-d2-under-and-over-frequency-relay-single-phase","partNumber":"FCS D2","brand":"MIMILEC","condition":"New – Open box","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"275873205956","slug":"275873205956-mrc-board-4269-board-4269-596-04-mk4-pcb-card","partNumber":"4269-596.04 MK4","brand":"MRC","condition":"Used","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"277530109083","slug":"277530109083-durotherm-durotherm-3993k61-3993k61-indicator-temperature-humidity","partNumber":"3993K61","brand":"DUROTHERM","condition":"New – Open box","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"276181516665","slug":"276181516665-dwyer-a3000-500pa-photohelic-a3000-500pa-series-300-differential-pressure-switch-gauge","partNumber":"A3000-500PA","brand":"DWYER","condition":"New – Open box","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"276655030197","slug":"276655030197-danfoss-mcd-202-mcd-202-018-t4-cv3-vlt-soft-starter-175g5211","partNumber":"175G5211","brand":"DANFOSS","condition":"New – Open box","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"275967729089","slug":"275967729089-adf-hd67044-b2-20-web-hd67044-b2-20-m-bus-master-modbus-tcp-slave-converter","partNumber":"HD67044-B2-20","brand":"ADF WEB","condition":"New – Open box","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"277839480852","slug":"277839480852-axis-p1435-le-p1435-le-eu-p-n-6777-001-01-communication-network-camera","partNumber":"6777-001-01","brand":"AXIS","condition":"Used","expiresAt":"2026-12-23T12:16:00Z"},
+  {"sku":"276244735161","slug":"276244735161-bosch-pbc-60-aps-pbc-60-power-supply-f01u026573","partNumber":"APS-PBC-60","brand":"BOSCH","condition":"Used","expiresAt":"2026-12-23T12:16:00Z"},
 ] as const;
 
 const PILOT_BY_SKU = new Map<string, (typeof SITE_STOCK_PILOTS)[number]>(
