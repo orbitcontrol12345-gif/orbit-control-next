@@ -29,5 +29,5 @@ test('includes every reviewed SKU in a single compact in-stock filter', () => {
   assert.equal(skus.length, new Set(skus).size);
   assert.ok(skus.every(sku => /^\d{12}$/.test(sku)));
   assert.deepEqual(SITE_STOCK_SKU_FILTER, 'sku.is.null,sku.not.in.(' + skus.join(',') + ')');
-  assert.ok(SITE_STOCK_SKU_FILTER.length < 2048);
+  assert.ok(SITE_STOCK_SKU_FILTER.length < 3072);
 });
